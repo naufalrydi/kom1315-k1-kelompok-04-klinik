@@ -220,3 +220,24 @@ model Pembayaran {
   @@index([pasienId])
   @@index([status])
 }
+
+// ============================================================
+// ACCOUNTING: AUDIT LOG
+// ============================================================
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  timestamp DateTime @default(now())
+  userId    String?
+  username  String?
+  role      String?
+  action    String // e.g. LOGIN_SUCCESS, LOGIN_FAILED, LOGOUT, CREATE_REKAM_MEDIS, ACCESS_DENIED
+  resource  String? // e.g. Auth, RekamMedis, Pembayaran
+  ipAddress String?
+  status    String // "SUCCESS" | "FAILED"
+  details   String?
+
+  @@index([timestamp])
+  @@index([userId])
+  @@index([action])
+}
