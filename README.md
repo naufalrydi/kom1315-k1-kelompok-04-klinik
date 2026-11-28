@@ -50,6 +50,7 @@ Buat file `.env` di root proyek:
 DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DB_NAME"
 DIRECT_URL="postgresql://USER:PASSWORD@HOST:5432/DB_NAME"
 JWT_SECRET="isi_dengan_string_acak_yang_panjang"
+DATA_ENCRYPTION_KEY="kodenya apa"
 ```
 
 > **Wajib** mengisi `JWT_SECRET` dengan nilai acak yang kuat. Jangan commit file `.env`.
