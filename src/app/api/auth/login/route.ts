@@ -3,6 +3,7 @@ import { prisma } from '@/lib/prisma';
 import { signToken } from '@/lib/auth';
 import { loginSchema } from '@/lib/validations';
 import bcrypt from 'bcryptjs';
+import { logActivity, getClientIp } from '@/lib/audit';
 
 // POST /api/auth/login
 // Body: { username, password }
@@ -21,6 +22,16 @@ export async function POST(request: Request) {
     const user = await prisma.user.findUnique({ where: { username } });
 
     if (!user || !(await bcrypt.compare(password, user.password))) {
+      await logActivity({
+        userId: user?.id ?? null,
+        username,
+        role: user?.role ?? null,
+        action: 'LOGIN_FAILED',
+        resource: 'Auth',
+        ipAddress: getClientIp(request),
+        status: 'FAILED',
+        details: 'Percobaan login dengan username atau password salah',
+      });
       return NextResponse.json({ success: false, error: 'Username atau password salah' }, { status: 401 });
     }
 
@@ -29,6 +40,17 @@ export async function POST(request: Request) {
       username: user.username,
       role: user.role as 'ADMIN' | 'DOKTER',
       namaLengkap: user.namaLengkap,
+    });
+
+    await logActivity({
+      userId: user.id,
+      username: user.username,
+      role: user.role,
+      action: 'LOGIN_SUCCESS',
+      resource: 'Auth',
+      ipAddress: getClientIp(request),
+      status: 'SUCCESS',
+      details: `Login berhasil sebagai ${user.role}`,
     });
 
     const response = NextResponse.json({

@@ -23,13 +23,14 @@ export async function middleware(request: NextRequest) {
   const token = request.cookies.get("token")?.value;
 
   // ============================================================
-  // API Routes: Injeksi x-user-id dan x-user-role dari JWT
+  // API Routes: Injeksi identitas pengguna dari JWT
   // ============================================================
   if (pathname.startsWith("/api")) {
     const requestHeaders = new Headers(request.headers);
     // Mitigasi Header Spoofing (F1): Hapus header identitas bawaan klien sebelum verifikasi JWT
     requestHeaders.delete("x-user-id");
     requestHeaders.delete("x-user-role");
+    requestHeaders.delete("x-user-username");
     
     if (token) {
       try {
@@ -37,6 +38,7 @@ export async function middleware(request: NextRequest) {
         if (payload) {
           requestHeaders.set("x-user-id", payload.id as string);
           requestHeaders.set("x-user-role", payload.role as string);
+          requestHeaders.set("x-user-username", payload.username as string);
         }
       } catch {
         // Token basi/invalid
