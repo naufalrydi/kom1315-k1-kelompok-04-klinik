@@ -35,8 +35,8 @@ Proyek ini juga digunakan sebagai objek studi kasus **PBL Keamanan Sistem Inform
 
 ### 1. Clone Repository
 ```bash
-git clone https://github.com/p4rtof/klinik-rpl.git
-cd klinik-rpl
+git clone https://github.com/p4rtof/kom1315-k1-kelompok-04-klinik.git
+cd kom1315-k1-kelompok-04-klinik
 ```
 
 ### 2. Install Dependencies
@@ -50,6 +50,7 @@ Buat file `.env` di root proyek:
 DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DB_NAME"
 DIRECT_URL="postgresql://USER:PASSWORD@HOST:5432/DB_NAME"
 JWT_SECRET="isi_dengan_string_acak_yang_panjang"
+DATA_ENCRYPTION_KEY="kodenya apa"
 ```
 
 > **Wajib** mengisi `JWT_SECRET` dengan nilai acak yang kuat. Jangan commit file `.env`.

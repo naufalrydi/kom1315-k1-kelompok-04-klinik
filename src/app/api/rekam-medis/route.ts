@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { rekamMedisSchema } from "@/lib/validations";
+import { logActivity, getClientIp } from '@/lib/audit';
 
 export async function POST(request: Request) {
   try {
@@ -8,6 +9,15 @@ export async function POST(request: Request) {
     const userId = request.headers.get("x-user-id");
 
     if (role !== "DOKTER") {
+      await logActivity({
+        userId,
+        role,
+        action: 'ACCESS_DENIED',
+        resource: 'RekamMedis',
+        ipAddress: getClientIp(request),
+        status: 'FAILED',
+        details: 'Akses ditolak: percobaan input rekam medis oleh non-dokter',
+      });
       return NextResponse.json({ success: false, error: "Forbidden" }, { status: 403 });
     }
 
@@ -119,6 +129,17 @@ export async function POST(request: Request) {
       });
 
       return rm;
+    });
+
+    await logActivity({
+      userId,
+      username: dokter.namaLengkap,
+      role,
+      action: 'CREATE_REKAM_MEDIS',
+      resource: 'RekamMedis',
+      ipAddress: getClientIp(request),
+      status: 'SUCCESS',
+      details: `Membuat rekam medis ID ${result.id} untuk pasien ${data.pasienId}`,
     });
 
     return NextResponse.json({ success: true, data: result }, { status: 201 });
