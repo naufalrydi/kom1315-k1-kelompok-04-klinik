@@ -35,8 +35,8 @@ Proyek ini juga digunakan sebagai objek studi kasus **PBL Keamanan Sistem Inform
 
 ### 1. Clone Repository
 ```bash
-git clone https://github.com/p4rtof/klinik-rpl.git
-cd klinik-rpl
+git clone https://github.com/p4rtof/kom1315-k1-kelompok-04-klinik.git
+cd kom1315-k1-kelompok-04-klinik
 ```
 
 ### 2. Install Dependencies
