@@ -1,6 +1,11 @@
 import { jwtVerify, SignJWT } from 'jose';
 
-export const JWT_SECRET_KEY = process.env.JWT_SECRET || 'super_secret_klinik_key_2026';
+// Mitigasi Hardcoded Secret (F2): Wajib berasal dari environment variable tanpa fallback statis
+const secret = process.env.JWT_SECRET;
+if (!secret) {
+  throw new Error('FATAL: JWT_SECRET belum diset di environment variable (.env)');
+}
+export const JWT_SECRET_KEY = secret;
 const key = new TextEncoder().encode(JWT_SECRET_KEY);
 
 export interface JwtPayload {

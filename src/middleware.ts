@@ -27,6 +27,10 @@ export async function middleware(request: NextRequest) {
   // ============================================================
   if (pathname.startsWith("/api")) {
     const requestHeaders = new Headers(request.headers);
+    // Mitigasi Header Spoofing (F1): Hapus header identitas bawaan klien sebelum verifikasi JWT
+    requestHeaders.delete("x-user-id");
+    requestHeaders.delete("x-user-role");
+    
     if (token) {
       try {
         const { payload } = await jwtVerify(token, key);
